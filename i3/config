@@ -1,0 +1,254 @@
+#Please see https://i3wm.org/docs/userguide.html for a complete reference!
+
+set $mod Mod4
+
+exec --no-startup-id wal -i ~/.config/wallpapers/starwars_three_heads.jpg 
+
+exec --no-startup-id compton -b -f
+exec --no-startup-id systemctl --user start ssh-agent
+# Start i3bar to display a workspace bar (plus the system information i3status
+# finds out, if available)
+
+exec --no-startup-id i3-msg "workspace 1; exec i3-sensible-terminal -e bash -c 'cd /var/mail/personal && neomutt'"
+exec --no-startup-id pactl set-sink-mute alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__hw_sofhdadsp__sink 1
+exec --no-startup-id xinput set-button-map "ELAN0676:00 04F3:3195 Touchpad" 1 2 3 &
+exec --no-startup-id xinput set-prop 12 340 1
+exec --no-startup-id xinput set-prop 12 341 1
+exec --no-startup-id rfkill block bluetooth
+exec --no-startup-id rm -f ~/.fehbg
+exec --no-startup-id xrandr --output HDMI-1 --primary --above eDP-1
+exec --no-startup-id bluetooth off
+exec --no-startup-id rfkill block bluetooth
+exec --no-startup-id nordvpn disconnect
+
+for_window [instance=mpv] sticky enable
+
+# class                 border  bground text    indicator child_border
+client.focused          #4b988a #2b7b6d #FFFFFF #2E9EF4   #2b7b6d
+client.focused_inactive #333333 #5F676A #FFFFFF #484E50   #5F676A
+client.unfocused        #333333 #222222 #888888 #292D2E   #222222
+client.urgent           #2F343A #900000 #FFFFFF #900000   #900000
+client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
+
+client.background       #FFFFFF
+
+bar {
+        position top
+        separator_symbol " | "
+	status_command i3status
+        font pango:DejaVu Sans Mono 12
+  
+	colors {
+		background #111111
+		statusline #FFFFFF
+		separator  #FFFFFF
+		focused_workspace  #4b988a #2b7b6d #FFFFFF
+		active_workspace   #333333 #222222 #FFFFFF
+		inactive_workspace #333333 #222222 #888888
+		urgent_workspace   #2F343A #900000 #FFFFFF
+		binding_mode       #2F343A #900000 #FFFFFF
+	}
+}
+
+bindsym $mod+d exec "dmenu_run -nf '#BBBBBB' -nb '#222222' -sb '#2b7b6d' -sf '#EEEEEE' -fn 'monospace-10' -p 'Search'"
+
+#for_window [class="^.*"] border pixel 3
+
+# Font for window titles. Will also be used by the bar unless a different font
+# is used in the bar {} block below.
+#font pango:DejaVu Sans Mono 8
+font pango:monospace 12
+
+# NetworkManager is the most popular way to manage wireless networks on Linux,
+# and nm-applet is a desktop environment-independent system tray GUI for it.
+exec --no-startup-id nm-applet
+
+# Use pactl to adjust volume in PulseAudio.
+set $refresh_i3status killall -SIGUSR1 i3status
+
+bindsym XF86AudioLowerVolume exec --no-startup-id "amixer -D pulse set Master 5%-"
+bindsym XF86AudioRaiseVolume exec --no-startup-id "amixer -D pulse set Master 5%+"
+bindsym XF86AudioMute exec --no-startup-id "amixer -D pulse set Master toggle"
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+# start a terminal
+bindsym $mod+Return exec i3-sensible-terminal
+
+# kill focused window
+bindsym $mod+Shift+q kill
+
+# activates i3lock with a black screen
+bindsym $mod+Shift+l exec i3lock -c '#000000'
+bindsym $mod+l exec xtrlock
+
+#bindsym $mod+Shift+l exec --no-startup-id sleep 1 && xset dpms force suspend
+#exec --no-startup-id xss-lock -- ~/.config/i3/lock.sh
+
+# start dmenu (a program launcher)
+#bindsym $mod+d exec dmenu_run
+# There also is the (new) i3-dmenu-desktop which only displays applications
+# shipping a .desktop file. It is a wrapper around dmenu, so you need that
+# installed.
+# bindsym $mod+d exec --no-startup-id i3-dmenu-desktop
+
+# change focus
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split in horizontal orientation
+bindsym $mod+h split h
+
+# split in vertical orientation
+bindsym $mod+v split v
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# focus the child container
+#bindsym $mod+Shift+d focus child
+
+# Define names for default workspaces for which we configure key bindings later on.
+# We use variables to avoid repeating the names in multiple places.
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# switch to workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+workspace 1 output HDMI-1
+workspace 2 output HDMI-1
+workspace 3 output HDMI-1
+workspace 4 output HDMI-1
+workspace 5 output HDMI-1
+workspace 6 output HDMI-1
+workspace 7 output HDMI-1
+workspace 8 output HDMI-1
+workspace 9 output HDMI-1
+workspace 10 output HDMI-1
+
+#workspace 1 output DP-3-1
+#workspace 2 output DP-3-1
+#workspace 3 output DP-3-1
+#workspace 4 output DP-3-1
+#workspace 5 output DP-3-2
+#workspace 6 output DP-3-2
+#workspace 7 output DP-3-2
+#workspace 8 output DP-3-2
+#workspace 9 output eDP-1
+#workspace 10 output eDP-1
+
+
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+
+# exit i3 (logs you out of your X session)
+bindsym $mod+Shift+e exit
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+
+        # Pressing left will shrink the window’s width.
+        # Pressing right will grow the window’s width.
+        # Pressing up will shrink the window’s height.
+        # Pressing down will grow the window’s height.
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+bindsym $mod+Shift+g exec firefox 
+bindsym $mod+m exec firefox -new-tab "https://mail.google.com/mail/u/0/#inbox"
+
+bindsym $mod+t exec "nautilus --new-window"
+
+bindsym $mod+Shift+x exec "bash ~/.config/scripts/xrandr-port.sh"
+
+bindsym $mod+Shift+k exec google-chrome
+bindsym $mod+Shift+v exec vlc
+bindsym $mod+Shift+w exec wal -i ~/.config/wallpapers/starwars_three_heads.jpg
+bindsym $mod+j exec i3-sensible-terminal -e bash -ic 'mocp -M ~/.config/moc/'
+bindsym $mod+Shift+f exec i3-sensible-terminal -e bash -ic 'ranger'
+bindsym $mod+Shift+t exec i3-sensible-terminal -e bash -ic "cd /var/mail/personal && neomutt"
+
+bindsym $mod+Shift+b exec rfkill block bluetooth && notify-send "bluetooth off"
+bindsym $mod+b exec rfkill unblock bluetooth && notify-send "bluetooth on"
+
+bindsym $mod+Shift+n exec nmcli radio wifi off && notify-send "wifi off"
+bindsym $mod+n exec nmcli radio wifi on && notify-send "wifi on"
+
+#bindsym $mod+Shift+s exec GDK_SCALE=2 steam
+#crop-area screenshot by pressing Mod + printscreen
+bindsym $mod+Print exec gnome-screenshot -a
+#interactive screenshot by pressing printscreen
+bindsym Print exec gnome-screenshot -i 
+
+bindsym $mod+Shift+s exec gnome-control-center
+
